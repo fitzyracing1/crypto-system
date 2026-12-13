@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-system"
+version = "0.1.0"
+description = "A system on a crypto: Ed25519-signed transactions, a gas-metered contract VM, Merkle-committed state, SHA-256 proof-of-work with fork choice, multi-node sync, light clients and signed tamper-evident bundles - local and standalone, not a real cryptocurrency"
+requires-python = ">=3.10"
+dependencies = ["cryptography>=41"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+cryptosys = "crypto_system.cli:main"
+
+[tool.setuptools]
+packages = ["crypto_system"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
